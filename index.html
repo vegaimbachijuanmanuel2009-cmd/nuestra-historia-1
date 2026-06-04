@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan ❤️ Sofía — Nuestra Historia Permanente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --morado-base: #4a148c;
+            --morado-light: #7c43bd;
+            --morado-dark: #12005e;
+            --amarillo-minion: #fecd1a;
+            --azul-minion: #1976d2;
+            --blanco: #ffffff;
+            --gris-claro: #f5f6fa;
+            --texto-oscuro: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #12005e 0%, #4a148c 50%, #1976d2 100%);
+            color: var(--texto-oscuro);
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        /* --- Canvas de Fondos --- */
+        #canvas-corazones {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- Menú de Navegación Fijo --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(18, 0, 94, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            z-index: 1000;
+            border-bottom: 2px solid var(--amarillo-minion);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--blanco);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--amarillo-minion);
+        }
+
+        /* --- Encabezado Principal (Hero) --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            color: var(--blanco);
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5.5rem;
+            color: var(--amarillo-minion);
+            text-shadow: 0px 4px 15px rgba(0,0,0,0.6);
+            margin-bottom: 10px;
+            animation: pulse 2.5s infinite alternate;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            font-weight: 300;
+            line-height: 1.6;
+            text-shadow: 0px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        /* --- Contador de Tiempo Premium --- */
+        .contador-premium {
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid rgba(254, 205, 26, 0.5);
+            backdrop-filter: blur(12px);
+            padding: 35px;
+            border-radius: 25px;
+            margin-top: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .contador-titulo {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--blanco);
+        }
+
+        .reloj-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .reloj-caja {
+            background: rgba(18, 0, 94, 0.6);
+            padding: 15px 5px;
+            border-radius: 15px;
+            border-bottom: 3px solid var(--amarillo-minion);
+        }
+
+        .reloj-numero {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--blanco);
+            display: block;
+        }
+
+        .reloj-etiqueta {
+            font-size: 0.75rem;
+            color: var(--amarillo-minion);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Secciones Comunes --- */
+        section {
+            padding: 100px 20px 60px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            color: var(--amarillo-minion);
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .bloque-blanco {
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- Línea de Tiempo Interactiva --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--amarillo-minion);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-container::after {
+            content: '👁️';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: var(--blanco);
+            border: 4px solid var(--azul-minion);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            font-size: 10px;
+            text-align: center;
+            line-height: 18px;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .right::after { left: -12px; }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background: var(--blanco);
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-top: 4px solid var(--morado-light);
+        }
+
+        /* --- Grid de Razones (30 Tarjetas) --- */
+        .razones-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .razon-card {
+            background: var(--blanco);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-bottom: 4px solid var(--amarillo-minion);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .razon-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(254, 205, 26, 0.3);
+            background: linear-gradient(to bottom, #ffffff, #fffde6);
+        }
+
+        .razon-icon {
+            font-size: 2rem;
+            color: var(--morado-base);
+            margin-bottom: 15px;
+        }
+
+        /* --- Galería de Momentos Especiales --- */
+        .galeria-premium {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .galeria-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 6px solid var(--blanco);
+            height: 350px;
+            cursor: pointer;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.12);
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(18, 0, 94, 0.9));
+            padding: 20px;
+            color: var(--blanco);
+            opacity: 0;
+            transition: opacity 0.4s;
+            text-align: center;
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+
+        /* --- Futuro Premium --- */
+        .futuro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .futuro-box {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--azul-minion);
+        }
+
+        .futuro-box i {
+            font-size: 2.2rem;
+            color: var(--azul-minion);
+            margin-bottom: 10px;
+        }
+
+        /* --- Reproductor de Audio Elegante --- */
+        .reproductor-box {
+            background: linear-gradient(135deg, var(--morado-base), var(--azul-minion));
+            color: var(--blanco);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border: 2px solid var(--amarillo-minion);
+        }
+
+        .btn-audio-control {
+            background: var(--amarillo-minion);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: var(--morado-dark);
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            margin-top: 15px;
+        }
+
+        .btn-audio-control:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Regalo Premium (Modal Interactiva) --- */
+        .regalo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .caja-regalo {
+            font-size: 5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: bounce 2s infinite;
+        }
+
+        .modal-regalo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-regalo.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            border: 4px solid var(--amarillo-minion);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--texto-oscuro);
+        }
+
+        /* --- Botón Volver Arriba --- */
+        .scroll-top {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: var(--amarillo-minion);
+            color: var(--morado-dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: rgba(18, 0, 94, 0.95);
+            color: var(--blanco);
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 3px solid var(--amarillo-minion);
+            position: relative;
+        }
+
+        .minion-footer-img {
+            width: 70px;
+            margin-top: 15px;
+            animation: floatUpDown 3s ease-in-out infinite;
+        }
+
+        /* --- Animaciones --- */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* --- Adaptabilidad Móvil --- */
+        @media (max-width: 768px) {
+            nav {
+                gap: 10px;
+                padding: 10px;
+                overflow-x: auto;
+                justify-content: flex-start;
+            }
+            nav a { font-size: 0.8rem; flex-shrink: 0; }
+            .hero-title { font-size: 3.5rem; }
+            .reloj-numero { font-size: 1.5rem; }
+            .timeline::after { left: 31px; }
+            .timeline-container { width: 100%; padding-left: 70px; padding-right: 20px; }
+            .timeline-container.right { left: 0; }
+            .timeline-container::after { left: 18px; right: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-corazones"></canvas>
+
+    <nav>
+        <a href="#inicio"><i class="fa-solid fa-heart" style="color: var(--amarillo-minion);"></i> Inicio</a>
+        <a href="#historia">Nos Conocimos</a>
+        <a href="#linea-tiempo">Línea de Amor</a>
+        <a href="#razones">30 Razones</a>
+        <a href="#momentos">Momentos</a>
+        <a href="#futuro">Futuro</a>
+        <a href="#carta">Carta</a>
+    </nav>
+
+    <header id="inicio">
+        <h1 class="hero-title">Juan ❤️ Sofía</h1>
+        <p class="hero-subtitle">Desde el 6 de noviembre comenzó una historia que cambió mi vida para siempre.</p>
+        
+        <div class="contador-premium">
+            <p class="contador-titulo"><i class="fa-solid fa-hourglass-start"></i> Nuestro Tiempo Juntos</p>
+            <div class="reloj-grid" id="reloj-digital">
+                <div class="reloj-caja"><span class="reloj-numero" id="dias">00</span><span class="reloj-etiqueta">Días</span></div>
+                <div class="reloj-caja"><span class="reloj-numero" id="horas">00</span><span class="reloj-etiqueta">Horas</span></div>
+                <div class="reloj-caja"><span class="reloj-numero" id="minutos">00</span><span class="reloj-etiqueta">Min</span></div>
+                <div class="reloj-caja"><span class="reloj-numero" id="segundos">00</span><span class="reloj-etiqueta">Seg</span></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="historia">
+        <h2 class="section-title">Nuestra Historia de Amor</h2>
+        <div class="bloque-blanco">
+            <p style="margin-bottom: 15px;">Desde que vi a Sofía por primera vez me pareció una personita muy tierna. En ese momento jamás imaginé que llegaríamos a hablar y mucho menos que terminaría convirtiéndose en una de las personas más importantes de mi vida.</p>
+            <p style="margin-bottom: 15px;">Desde que la conocí empezó a alegrar mis días. Siempre tenía algo que me hacía sentir feliz. Además de ser increíblemente dulce, comenzamos a tener una conexión muy fuerte.</p>
+            <p style="margin-bottom: 15px;">Cada vez que hablábamos parecía que nos entendíamos perfectamente. Siempre encontrábamos temas de conversación y el tiempo pasaba demasiado rápido cuando estábamos juntos.</p>
+            <p style="margin-bottom: 15px;">Uno de los momentos más especiales ocurrió cuando apenas estábamos empezando a hablar. Ese día nos vimos fuera del colegio y fue la primera vez que le di un pequeño beso.</p>
+            <p style="margin-bottom: 15px;">Yo estaba muy nervioso, aunque nunca se lo dije. Fue un secreto que guardé para mí. Cuando llegué a casa ese día estaba inmensamente feliz.</p>
+            <p style="margin-bottom: 15px;">Con el paso del tiempo hemos vivido muchas etapas juntos. Algunas han sido más difíciles que otras, pero siempre hemos encontrado la manera de mejorar y fortalecer nuestra relación. Poco a poco comenzamos a vernos más seguido y cada encuentro se volvió más especial que el anterior.</p>
+            <p style="font-weight: 600; color: var(--morado-base); text-align: center; margin-top: 25px;">Hasta el día de hoy, puedo decir que he sido el hombre más feliz a su lado. Ella me ha hecho sentir como la persona más afortunada del mundo.</p>
+        </div>
+    </section>
+
+    <section id="linea-tiempo">
+        <h2 class="section-title">Cómo se ganó mi amor</h2>
+        <div class="timeline">
+            <div class="timeline-container left">
+                <div class="timeline-content"><h3>La primera vez que la vi</h3><p>Me pareció la niña más tierna del universo.</p></div>
+            </div>
+            <div class="timeline-container right">
+                <div class="timeline-content"><h3>Cuando comenzamos a hablar</h3><p>Cada palabra empezaba a transformar mis días por completo.</p></div>
+            </div>
+            <div class="timeline-container left">
+                <div class="timeline-content"><h3>Nuestra conexión especial</h3><p>Descubrimos que nos entendíamos con solo mirarnos.</p></div>
+            </div>
+            <div class="timeline-container right">
+                <div class="timeline-content"><h3>Primer encuentro fuera del colegio</h3><p>El escenario de un momento que marcaría un antes y un después.</p></div>
+            </div>
+            <div class="timeline-container left">
+                <div class="timeline-content"><h3>Nuestro primer beso</h3><p>Un dulce secreto lleno de puros nervios y una felicidad inmensa al regresar a casa.</p></div>
+            </div>
+            <div class="timeline-container right">
+                <div class="timeline-content"><h3>Las etapas que superamos juntos</h3><p>Superando cada obstáculo tomados de la mano, haciéndonos más fuertes.</p></div>
+            </div>
+            <div class="timeline-container left">
+                <div class="timeline-content"><h3>Creciendo como pareja</h3><p>Cada día construyendo bases sólidas llenas de confianza, risas y madurez.</p></div>
+            </div>
+            <div class="timeline-container right">
+                <div class="timeline-content"><h3>Ganándose mi corazón todos los días</h3><p>Porque con cada detalle, mirada y sonrisa, me vuelve a enamorar sin excepción.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="razones">
+        <h2 class="section-title">Razones por las cuales amo a Sofía</h2>
+        <div class="razones-container" id="grid-razones"></div>
+    </section>
+
+    <section id="momentos">
+        <h2 class="section-title">Momentos Especiales</h2>
+        <div class="galeria-premium">
+            <div class="galeria-item">
+                <img src="150087.jpg" alt="Nuestra Felicidad">
+                <div class="galeria-overlay"><h4>Contigo todo es perfecto ❤️</h4></div>
+            </div>
+            <div class="galeria-item">
+                <img src="150076.jpg" alt="Momentos Juntos">
+                <div class="galeria-overlay"><h4>Tu sonrisa ilumina mi mundo ✨</h4></div>
+            </div>
+            <div class="galeria-item">
+                <img src="150081.jpg" alt="Amor Puro">
+                <div class="galeria-overlay"><h4>El amor de mi vida 🐻</h4></div>
+            </div>
+            <div class="galeria-item">
+                <img src="150084.jpg" alt="Nuestra Conexión">
+                <div class="galeria-overlay"><h4>Siempre juntos, mi hogar 🌟</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="futuro">
+        <h2 class="section-title">Nuestro Futuro Juntos</h2>
+        <div class="futuro-grid">
+            <div class="futuro-box"><i class="fa-solid fa-baby-carriage"></i><h4>Dos Mini Versiones</h4><p>Un niño hermoso idéntico a Juan y una niña preciosa parecida a Sofía.</p></div>
+            <div class="futuro-box"><i class="fa-solid fa-house-chimney-heart"></i><h4>Nuestro Hogar (23-24 años)</h4><p>Irnos a vivir juntos a esa edad ideal para construir nuestro propio espacio sagrado.</p></div>
+            <div class="futuro-box"><i class="fa-solid fa-bullseye"></i><h4>Cumplir Metas</h4><p>Apoyarnos profesionalmente, crecer y celebrar cada logro como un solo equipo.</p></div>
+            <div class="futuro-box"><i class="fa-solid fa-hands-holding-heart"></i><h4>Hasta Viejitos</h4><p>Permanecer unidos superando todas las estaciones de la vida con el mismo amor.</p></div>
+        </div>
+        
+        <div class="regalo-container">
+            <div class="caja-regalo" onclick="openModal()"><i class="fa-solid fa-gift" style="color: var(--amarillo-minion);"></i></div>
+        </div>
+    </section>
+
+    <section id="carta">
+        <h2 class="section-title">Una Carta Para Ti</h2>
+        <div class="bloque-blanco">
+            <p style="margin-bottom: 15px;">Mi hermosa Sofía,</p>
+            <p style="margin-bottom: 15px;">Es increíble mirar atrás y ver todo lo que hemos construido juntos. Llegaste a mi vida de una manera sutil, con esa ternura única que te caracteriza, y sin darme cuenta te convertiste en el centro de mi universo. Cada conversación compartida, cada paso que damos fuera de las aulas del colegio y cada fase que superamos juntos reafirma que estamos hechos el uno para el otro.</p>
+            <p style="margin-bottom: 15px;">Gracias por estar en las buenas y en las malas, por comprender mis silencios, por abrazarme cuando el mundo se vuelve complicado y por recordarme, con tus besos, lo hermoso que es sentirse amado de verdad. Eres mi motivación diaria para ser una mejor persona.</p>
+            <p>Este amor sigue creciendo día tras día, y sé que el futuro nos depara momentos maravillosos, metas cumplidas, nuestro hogar soñado y esa hermosa familia que anhelamos crear juntos.</p>
+
+            <div class="reproductor-box">
+                <h3 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--amarillo-minion); margin-bottom: 10px;">Nuestra Canción: "Los Chones"</h3>
+                <p style="font-size: 0.95rem; font-style: italic; opacity: 0.9;">"Esta canción siempre nos recuerda momentos especiales y representa nuestra historia de una manera única. Cada vez que la escuchamos nos trae recuerdos que guardaremos para siempre."</p>
+                
+                <audio id="audio-elemento" src="los_chones.mp3" loop></audio>
+                <button class="btn-audio-control" id="play-btn" onclick="controlarMusica()"><i class="fa-solid fa-play"></i></button>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: var(--amarillo-minion);">Haz clic para reproducir / pausar tu archivo MP3</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="text-align: center; color: white; padding-bottom: 80px;">
+        <h2 class="section-title" style="color: var(--amarillo-minion);">Gracias por Todo, Mi Amor</h2>
+        <p style="font-size: 1.3rem; max-width: 800px; margin: 0 auto; font-weight: 300; line-height: 1.8;">
+            Gracias por cada segundo a tu lado, por cada abrazo reconfortante, cada dulce beso, cada detalle inesperado y cada hermosa sonrisa compartida. Me has convertido en el hombre más feliz y afortunado del planeta.
+        </p>
+    </section>
+
+    <div class="modal-regalo" id="regaloModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--morado-base);">¡Un Mensaje Especial de tus Minions!</h3>
+            <p style="margin-top: 15px; font-size: 1.1rem; line-height: 1.6;">"Poopaye Sofía! Eres la persona más increíble del mundo entero. Juan te ama con todo su corazón de Minion y promete cuidarte eternamente. ¡Bello!" 💛🍌</p>
+        </div>
+    </div>
+
+    <div class="scroll-top" id="btnUp" onclick="toTop()"><i class="fa-solid fa-arrow-up"></i></div>
+
+    <footer>
+        <p style="font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--amarillo-minion);">Te amo Sofía, hoy, mañana y siempre. ❤️</p>
+        <p style="font-size: 0.85rem; letter-spacing: 1px; opacity: 0.7; margin-top: 10px;">© 2026 — Juan Manuel Vega. Conexión Eterna e Incondicional.</p>
+        <img src="https://upload.wikimedia.org/wikipedia/en/d/db/Despicable_Me_Minions.png" class="minion-footer-img" alt="Minion Decorativo">
+    </footer>
+
+    <script>
+        // --- 1. Generador del Fondo de Corazones Flotantes (Canvas) ---
+        const canvas = document.getElementById('canvas-corazones');
+        const ctx = canvas.getContext('2d');
+        let corazones = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Corazon {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 12 + 6;
+                this.speed = Math.random() * 1.5 + 0.6;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = '#fecd1a'; 
+                if(Math.random() > 0.5) ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.bezierCurveTo(this.x - this.size / 2, this.y - this.size / 2, this.x - this.size, this.y + this.size / 3, this.x, this.y + this.size);
+                ctx.bezierCurveTo(this.x + this.size, this.y + this.size / 3, this.x + this.size / 2, this.y - this.size / 2, this.x, this.y);
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y < -20) {
+                    this.y = canvas.height + 20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        for (let i = 0; i < 40; i++) {
+            corazones.push(new Corazon());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            corazones.forEach(c => {
+                c.update();
+                c.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- 2. Contador de Tiempo Juntos Corriendo de Forma Estable ---
+        const fechaOrigenAbsoluta = new Date('November 6, 2025 00:00:00').getTime();
+
+        function actualizarContador() {
+            const ahora = new Date().getTime();
+            const diferencia = ahora - fechaOrigenAbsoluta;
+
+            const d = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').innerText = String(d).padStart(2, '0');
+            document.getElementById('horas').innerText = String(h).padStart(2, '0');
+            document.getElementById('minutos').innerText = String(m).padStart(2, '0');
+            document.getElementById('segundos').innerText = String(s).padStart(2, '0');
+        }
+        
+        actualizarContador();
+        setInterval(actualizarContador, 1000);
+
+        // --- 3. Renderizado de las 30 Razones por las que te Amo ---
+        const arrayRazones = [
+            "Porque alegras mis días desde el primer momento.",
+            "Porque eres la persona más tierna del mundo.",
+            "Porque me entiendes como nadie más lo hace.",
+            "Porque me escuchas cuando más lo necesito.",
+            "Porque siempre me haces sentir sumamente amado.",
+            "Porque me abrazas y detienes el tiempo.",
+            "Porque tus besos son el refugio perfecto.",
+            "Porque tus detalles me enamoran diariamente.",
+            "Porque me inspiras a ser una mejor versión de mí.",
+            "Porque me demuestras tu amor incondicional con acciones.",
+            "Porque sé que siempre estás para mí sin importar qué.",
+            "Porque confías plenamente en mí y en nosotros.",
+            "Porque tienes la magia exacta de hacerme sonreír.",
+            "Porque amo por completo toda tu forma de ser.",
+            "Porque cada día encuentro un nuevo motivo para enamorarme.",
+            "Porque haces que cualquier cantidad de tiempo pase volando.",
+            "Porque me siento seguro y en casa cuando estoy contigo.",
+            "Porque compartes mi risa y sanas mis dudas.",
+            "Porque tu mirada limpia todo mi cansancio.",
+            "Porque eres mi cable a tierra y mi locura más cuerda.",
+            "Porque respetas mis espacios y apoyas mis locas metas.",
+            "Porque guardas con cariño ese hermoso primer beso secreto.",
+            "Porque juntos sabemos cómo transformar días grises en días de sol.",
+            "Porque eres transparente, auténtica y hermosa por dentro y por fuera.",
+            "Porque no te rindes jamás cuando pasamos por etapas complejas.",
+            "Porque planificas un futuro hermoso de mi mano.",
+            "Porque tu voz es mi melodía favorita del día.",
+            "Porque me haces sentir el hombre más afortunado del universo.",
+            "Porque complementas mi vida con una paz absoluta.",
+            "Simplemente porque eres tú, Sofía, el amor definitivo de mi vida."
+        ];
+
+        const contenedorRazones = document.getElementById('grid-razones');
+        arrayRazones.forEach((texto, index) => {
+            const card = document.createElement('div');
+            card.className = 'razon-card';
+            card.innerHTML = `
+                <div class="razon-icon"><i class="fa-solid fa-heart"></i></div>
+                <h4 style="color: var(--morado-base); margin-bottom: 8px;">Razón #${index + 1}</h4>
+                <p style="font-size: 0.95rem; color: var(--texto-oscuro);">${texto}</p>
+            `;
+            contenedorRazones.appendChild(card);
+        });
+
+        // --- 4. Funciones de Interacción y Reproductor ---
+        const audio = document.getElementById('audio-elemento');
+        const playBtn = document.getElementById('play-btn');
+
+        function controlarMusica() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            }
+        }
+
+        function openModal() {
+            document.getElementById('regaloModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('regaloModal').classList.remove('open');
+        }
+
+        const btnUp = document.getElementById('btnUp');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                btnUp.classList.add('visible');
+            } else {
+                btnUp.classList.remove('visible');
+            }
+        });
+
+        function toTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
